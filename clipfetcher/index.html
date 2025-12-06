@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClipFetcher - Free YouTube Downloader & Converter</title>
+    <meta name="description"
+        content="Download YouTube videos and audios for free with ClipFetcher. Simple, fast, and high-quality downloads.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-red">Clip</span>Fetcher
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#how-to">How to</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h1>YouTube Video Downloader</h1>
+                <p class="hero-subtitle">Download YouTube videos in MP4 and MP3 format for free.</p>
+
+                <div class="search-container">
+                    <form id="download-form">
+                        <input type="text" id="video-url" placeholder="Search or paste link here..." required>
+                        <button type="submit" id="start-btn">Start</button>
+                    </form>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div id="loading-spinner" class="hidden">
+                    <div class="spinner"></div>
+                    <p style="text-align: center;">Fetching video info...</p>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results-section" class="results-container hidden">
+                    <div class="video-info">
+                        <img id="video-thumb" src="" alt="Video Thumbnail">
+                        <div class="video-details">
+                            <h3 id="video-title">Video Title</h3>
+                            <p id="video-duration">Duration: 0:00</p>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="video">Video</button>
+                        <button class="tab-btn" data-tab="audio">Audio</button>
+                    </div>
+
+                    <div class="format-table-container">
+                        <div class="format-header">
+                            <div class="col-quality">Quality</div>
+                            <div class="col-size">File size</div>
+                            <div class="col-download">Download</div>
+                        </div>
+                        <div id="format-list" class="format-list">
+                            <!-- Formats will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Playlist Section -->
+                <div id="playlist-section" class="results-container hidden">
+                    <h3 id="playlist-title" style="margin-bottom: 15px;">Playlist</h3>
+                    <div id="playlist-list" class="playlist-list">
+                        <!-- Playlist items will be injected here -->
+                    </div>
+                </div>
+
+                <section class="features-section">
+                    <div class="container">
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <div class="icon">⚡</div>
+                                <h3>Fast & Easy</h3>
+                                <p>Download videos in seconds with our optimized downloader.</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="icon">♾️</div>
+                                <h3>Unlimited</h3>
+                                <p>Download as many videos as you want, without any restrictions.</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="icon">🛡️</div>
+                                <h3>Safe & Secure</h3>
+                                <p>No registration required. Completely free and safe to use.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="how-to" class="how-to-section">
+                    <div class="container">
+                        <h2>How to Download YouTube Videos?</h2>
+                        <div class="steps-grid">
+                            <div class="step-item">
+                                <span class="step-number">1</span>
+                                <h3>Copy URL</h3>
+                                <p>Copy the video link from YouTube.</p>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-number">2</span>
+                                <h3>Paste Link</h3>
+                                <p>Paste the link into the search box above.</p>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-number">3</span>
+                                <h3>Download</h3>
+                                <p>Click "Start" and choose your preferred format.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="faq" class="faq-section">
+                    <div class="container">
+                        <h2>Frequently Asked Questions</h2>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <h3>Is ClipFetcher free?</h3>
+                                <p>Yes, ClipFetcher is 100% free to use.</p>
+                            </div>
+                            <div class="faq-item">
+                                <h3>Do I need to register?</h3>
+                                <p>No, you do not need to register or install any software.</p>
+                            </div>
+                            <div class="faq-item">
+                                <h3>What formats are supported?</h3>
+                                <p>We support MP4 for video and MP3 for audio downloads.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2024 ClipFetcher. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

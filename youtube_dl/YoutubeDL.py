@@ -2102,7 +2102,8 @@ class YoutubeDL(object):
                         postprocessors = []
                         self.report_warning('You have requested multiple '
                                             'formats but ffmpeg or avconv are not installed.'
-                                            ' The formats won\'t be merged.')
+                                            ' The formats won\'t be merged and may be unplayable. '
+                                            'Please install ffmpeg or avconv to merge them.')
                     else:
                         postprocessors = [merger]
 

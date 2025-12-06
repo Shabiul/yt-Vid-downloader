@@ -410,10 +410,6 @@ class YoutubeBaseInfoExtractor(InfoExtractor):
 
     _DEFAULT_API_DATA = {'context': _INNERTUBE_CLIENTS['web']['INNERTUBE_CONTEXT']}
 
-    _YT_INITIAL_DATA_RE = r'(?:window\s*\[\s*["\']ytInitialData["\']\s*\]|ytInitialData)\s*=\s*({.+?})\s*;'
-    _YT_INITIAL_PLAYER_RESPONSE_RE = r'ytInitialPlayerResponse\s*=\s*({.+?})\s*;'
-    _YT_INITIAL_BOUNDARY_RE = r'(?:var\s+meta|</script|\n)'
-
     _SAPISID = None
 
     def _generate_sapisidhash_header(self, origin='https://www.youtube.com'):
@@ -461,11 +457,14 @@ class YoutubeBaseInfoExtractor(InfoExtractor):
             }))
 
     def _extract_yt_initial_data(self, video_id, webpage):
-        return self._parse_json(
-            self._search_regex(
-                (r'%s\s*%s' % (self._YT_INITIAL_DATA_RE, self._YT_INITIAL_BOUNDARY_RE),
-                 self._YT_INITIAL_DATA_RE), webpage, 'yt initial data'),
-            video_id)
+        return self._search_json(
+            r'(?:(?:var|const|let)\s+)?(?:window\s*\[\s*["\']ytInitialData["\']\s*\]|window\s*\.\s*ytInitialData|ytInitialData)\s*=\s*',
+            webpage, 'yt initial data', video_id)
+
+    def _extract_yt_initial_player_response(self, video_id, webpage):
+        return self._search_json(
+            r'(?:(?:var|const|let)\s+)?(?:window\s*\[\s*["\']ytInitialPlayerResponse["\']\s*\]|window\s*\.\s*ytInitialPlayerResponse|ytInitialPlayerResponse)\s*=\s*',
+            webpage, 'initial player response', video_id)
 
     def _extract_visitor_data(self, *args):
         """
@@ -2295,11 +2294,6 @@ class YoutubeIE(YoutubeBaseInfoExtractor):
             })
         return chapters
 
-    def _extract_yt_initial_variable(self, webpage, regex, video_id, name):
-        return self._parse_json(self._search_regex(
-            (r'%s\s*%s' % (regex, self._YT_INITIAL_BOUNDARY_RE),
-             regex), webpage, name, default='{}'), video_id, fatal=False)
-
     def _get_preroll_length(self, ad_slot_lists):
 
         def parse_instream_ad_renderer(instream_renderer):
@@ -2358,9 +2352,8 @@ class YoutubeIE(YoutubeBaseInfoExtractor):
         player_response = None
         player_url = None
         if webpage:
-            player_response = self._extract_yt_initial_variable(
-                webpage, self._YT_INITIAL_PLAYER_RESPONSE_RE,
-                video_id, 'initial player response')
+            player_response = self._extract_yt_initial_player_response(
+                video_id, webpage)
         is_live = traverse_obj(player_response, ('videoDetails', 'isLive'))
 
         fetched_timestamp = None
@@ -2972,9 +2965,7 @@ class YoutubeIE(YoutubeBaseInfoExtractor):
 
         initial_data = None
         if webpage:
-            initial_data = self._extract_yt_initial_variable(
-                webpage, self._YT_INITIAL_DATA_RE, video_id,
-                'yt initial data')
+            initial_data = self._extract_yt_initial_data(video_id, webpage)
         if not initial_data:
             initial_data = self._call_api(
                 'next', {'videoId': video_id}, video_id, fatal=False)
